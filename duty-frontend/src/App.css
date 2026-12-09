@@ -1,0 +1,604 @@
+/* =========================================
+   DUTY TRACKER - FINAL VERSION (EXPANDED)
+   ========================================= */
+
+/* --- 1. VÁLTOZÓK (SZÍNPALETTA) --- */
+:root {
+    --bg-darkest: #050a14;   /* Fő háttér */
+    --bg-card: #0f172a;      /* Kártyák háttere */
+    --bg-input: #1e293b;     /* Input mezők */
+    --bg-hover: #334155;     /* Hover effektek */
+
+    --accent-orange: #f97316;
+    --accent-orange-glow: rgba(249, 115, 22, 0.4);
+
+    --accent-green: #10b981;
+    --accent-green-glow: rgba(16, 185, 129, 0.4);
+
+    --accent-red: #ef4444;
+
+    --text-main: #f8fafc;
+    --text-white: #ffffff;
+    --text-muted: #64748b;
+
+    --border-color: #334155;
+}
+
+/* --- 2. ALAPOK --- */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+    background-color: var(--bg-darkest);
+    color: var(--text-main);
+    /* Tech rács háttér */
+    background-image:
+            linear-gradient(rgba(15, 23, 42, 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(15, 23, 42, 0.5) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- 3. HEADER --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--accent-orange);
+    padding-bottom: 20px;
+    background: radial-gradient(circle at top left, rgba(249, 115, 22, 0.05), transparent 40%);
+}
+
+.header h2 {
+    margin: 0;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 1.5rem;
+    text-shadow: 0 0 15px var(--accent-orange-glow);
+}
+
+.header strong {
+    color: var(--accent-orange);
+    font-weight: 700;
+}
+
+/* --- 4. LOGIN --- */
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-card {
+    background: var(--bg-card);
+    padding: 60px;
+    border: 1px solid var(--accent-orange);
+    box-shadow: 0 0 30px var(--accent-orange-glow);
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+}
+
+.app-title {
+    font-size: 2rem;
+    letter-spacing: 6px;
+    color: var(--text-main);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--accent-orange);
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+/* --- 5. GOMBOK --- */
+button {
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 2px;
+}
+
+.btn-discord {
+    background-color: #5865F2;
+    color: white;
+    padding: 15px 30px;
+    font-size: 1rem;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(88, 101, 242, 0.4);
+}
+
+.btn-discord:hover {
+    background-color: #4752c4;
+    transform: translateY(-2px);
+}
+
+.btn-add {
+    background: transparent;
+    border: 1px solid var(--accent-orange);
+    color: var(--accent-orange);
+    padding: 0 25px;
+    height: 45px;
+}
+
+.btn-add:hover {
+    background: var(--accent-orange);
+    color: var(--bg-darkest);
+    box-shadow: 0 0 15px var(--accent-orange-glow);
+}
+
+.btn-save-main {
+    background: var(--accent-green);
+    color: var(--bg-darkest);
+    padding: 10px 30px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.btn-save-main:hover {
+    background: #059669;
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+}
+
+/* --- 6. ADMIN UI --- */
+.admin-grid {
+    display: grid;
+    gap: 30px;
+}
+
+.cyber-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    position: relative;
+    border-left: 4px solid var(--accent-orange);
+}
+
+.section-title {
+    margin-top: 0;
+    color: var(--accent-orange);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* --- 7. INPUTOK --- */
+input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 10px var(--accent-orange-glow);
+}
+
+.flex-form {
+    display: flex;
+    gap: 15px;
+}
+
+.flex-form input {
+    flex: 1;
+}
+
+/* --- 8. VEZÉRLŐSÁV --- */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    gap: 20px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-input {
+    width: 250px;
+    background: var(--bg-darkest);
+    letter-spacing: 1px;
+}
+
+.btn-arrow {
+    background: transparent;
+    border: 1px solid var(--accent-orange);
+    color: var(--accent-orange);
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.btn-arrow:hover {
+    background: var(--accent-orange);
+    color: var(--bg-darkest);
+    box-shadow: 0 0 10px var(--accent-orange-glow);
+}
+
+.week-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 10px;
+    min-width: 150px;
+    position: relative;
+}
+
+.week-label {
+    font-size: 0.9rem;
+    color: var(--text-white);
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 0;
+    padding: 10px 0;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.week-input-inline {
+    background: transparent;
+    border: none;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.week-input-inline::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+/* --- 9. MÁTRIX TÁBLÁZAT (JAVÍTOTT ARÁNYOKKAL) --- */
+.matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    /* --- EZ A KULCS A SZÉLESSÉG JAVÍTÁSHOZ: --- */
+    table-layout: fixed;
+}
+
+/* Oszlop arányok beállítása */
+.matrix-table th {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* 1. Oszlop (Név): 40% széles */
+.matrix-table th:nth-child(1) {
+    width: 40%;
+    text-align: left;
+    padding-left: 20px;
+}
+
+/* 2. és 3. Oszlop (Adatok): 30-30% széles */
+.matrix-table th:nth-child(2),
+.matrix-table th:nth-child(3) {
+    width: 30%;
+    text-align: center;
+}
+
+/* Sorok stílusa */
+.matrix-table tbody tr {
+    background-color: rgba(30, 41, 59, 0.6);
+    transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.matrix-table tbody tr:hover {
+    background-color: var(--bg-hover);
+    transform: scale(1.005);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.matrix-table td {
+    padding: 12px;
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+/* NÉV OSZLOP ÉS TÖRLÉS GOMB */
+.clickable-name-cell {
+    cursor: pointer;
+    padding-left: 20px;
+    border-left: 2px solid transparent;
+}
+
+.matrix-table tbody tr:hover .clickable-name-cell {
+    border-left-color: var(--accent-orange);
+}
+
+.user-name {
+    display: block;
+    font-weight: bold;
+    color: var(--text-main);
+    font-size: 1rem;
+    transition: color 0.2s;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.clickable-name-cell:hover .user-name {
+    color: var(--accent-orange);
+    text-shadow: 0 0 8px var(--accent-orange-glow);
+}
+
+.user-id {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    margin-top: 4px;
+}
+
+/* Törlés ikon ("X") stílusa */
+.btn-delete-icon {
+    background: transparent;
+    border: 1px solid var(--accent-red);
+    color: var(--accent-red);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    opacity: 0.6;
+    transition: all 0.2s;
+    /* Nem nyúlik el */
+    flex-shrink: 0;
+}
+
+.btn-delete-icon:hover {
+    background: var(--accent-red);
+    color: white;
+    opacity: 1;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    transform: scale(1.1);
+}
+
+/* Dátum oszlop stílus (User View) */
+.date-cell {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    padding-left: 20px;
+    border-left: 3px solid transparent;
+}
+
+.matrix-table tbody tr:hover .date-cell {
+    border-left-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+
+/* Inputok a táblázatban */
+.data-input {
+    width: 70px;
+    text-align: center;
+    font-weight: bold;
+    background: #050a14;
+    border: 1px solid var(--border-color);
+    color: var(--accent-orange);
+    border-radius: 2px;
+}
+
+.data-input:focus {
+    border-color: var(--accent-orange);
+}
+
+/* Statisztika számok */
+.value-hours {
+    color: var(--accent-orange);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(249, 115, 22, 0.2);
+}
+
+.value-report {
+    color: var(--accent-green);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+}
+
+.unit {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-left: 5px;
+    font-weight: normal;
+}
+
+.empty-msg {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px;
+    font-style: italic;
+    font-size: 0.9rem;
+    border: 1px dashed var(--border-color);
+    margin-top: 20px;
+}
+
+/* --- 10. MODAL --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--accent-orange);
+    animation: slideUp 0.3s ease;
+    background: var(--bg-card);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    padding: 20px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.modal-body {
+    padding: 0 20px 20px 20px;
+}
+
+.btn-close {
+    background: transparent;
+    color: var(--accent-orange);
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0 10px;
+}
+
+.btn-close:hover {
+    color: white;
+    text-shadow: 0 0 10px var(--accent-orange);
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: var(--bg-darkest);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+/* --- 11. MOBIL NÉZET --- */
+@media (max-width: 768px) {
+    .table-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-group {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .btn-save-main {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .flex-form {
+        flex-direction: column;
+    }
+
+    .btn-add {
+        width: 100%;
+    }
+
+    /* Mobilon visszaállítjuk az auto layoutot, különben összenyomódik */
+    .matrix-table {
+        table-layout: auto;
+    }
+
+    .matrix-table th {
+        width: auto !important;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.loader {
+    border: 4px solid var(--bg-input); /* Halvány keret */
+    border-top: 4px solid var(--accent-orange); /* Színes rész */
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto; /* Középre igazítás */
+    box-shadow: 0 0 15px var(--accent-orange-glow);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
